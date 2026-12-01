@@ -1,0 +1,118 @@
+{
+  "name": "cuckin-2016",
+  "label": "轻奢极简 · 白底大留白 · 三段式板块头",
+  "source": "参考原图未随仓库分发（第三方品牌素材）",
+  "sourceSize": { "width": 1500, "height": 21240 },
+  "fidelity": "L1",
+  "canvas": { "width": 1500, "height": 18847, "background": "#ffffff" },
+  "fonts": {
+    "sans": "Helvetica Neue / Segoe UI / Noto Sans SC",
+    "serif": "Noto Serif SC"
+  },
+  "palette": {
+    "ink": "#161616",
+    "body": "#4b4b4b",
+    "muted": "#6f6f6f",
+    "line": "#e7e7e7",
+    "row": "#f7f7f7",
+    "accent": "#b0392e",
+    "paper": "#ffffff"
+  },
+  "rhythm": {
+    "sidePadding": 68,
+    "sectionPadding": 150,
+    "headerToBody": 112,
+    "gridGap": 44,
+    "imageGap": 18
+  },
+  "type": {
+    "body": { "size": 26, "lineHeight": 1.95 },
+    "heroTitle": { "size": 245, "weight": 200 },
+    "heroBody": { "size": 27, "lineHeight": 2.45, "maxWidth": 1200 },
+    "sectionEn": { "size": 46, "weight": 300, "tracking": "0.18em" },
+    "sectionCn": { "size": 50, "weight": 600 },
+    "table": { "size": 24, "rowPadding": 27 },
+    "caption": { "size": 26, "gap": 30 }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "height": 2120,
+      "fields": ["title", "story", "cta"],
+      "notes": "全幅模特图 + 底部渐变遮罩 + 左下角文案，CTA 为浅灰实心条"
+    },
+    {
+      "id": "recommend",
+      "type": "grid",
+      "columns": 3,
+      "rows": 2,
+      "cardRatio": 0.82,
+      "fields": ["name", "brand"]
+    },
+    {
+      "id": "description",
+      "type": "info",
+      "fields": ["paragraph", "color", "size", "fabric", "care"],
+      "notes": "正文 + 三行属性 + 养护建议（4 图标行）"
+    },
+    {
+      "id": "size",
+      "type": "table",
+      "tables": ["sizeChart", "fitGuide"],
+      "notes": "尺码表 + 试穿表，隔行浅灰，表头下细线，表尾注释"
+    },
+    {
+      "id": "fabric",
+      "type": "fullImageText",
+      "height": 1480,
+      "fields": ["bullets"],
+      "notes": "全幅面料图，白字圆点 bullet 压左下"
+    },
+    {
+      "id": "colors",
+      "type": "colorStrips",
+      "strips": 4,
+      "height": 300,
+      "notes": "每条一张色卡图，左侧圆点 + 色名"
+    },
+    {
+      "id": "fabricDetails",
+      "type": "collage",
+      "layout": "1.06fr 1fr",
+      "fields": ["lead", "paragraph"],
+      "notes": "左大图 4:5，右列两横图 1.55:1"
+    },
+    {
+      "id": "guide",
+      "type": "lookbook",
+      "imageWidth": 460,
+      "imageRatio": 0.75,
+      "fields": ["kicker", "productName"]
+    },
+    {
+      "id": "model",
+      "type": "gallery",
+      "shots": 2,
+      "ratio": "1500:1900",
+      "notes": "通栏分隔线 + 全幅模特图"
+    },
+    {
+      "id": "shopping",
+      "type": "noticeRows",
+      "rows": 3,
+      "notes": "图标 + 标题 + 说明，行间细线，首行上边线"
+    }
+  ],
+  "imageSlots": [
+    { "id": "hero", "ratio": "1500:2120", "minWidth": 1500, "subject": "model-full-body", "focal": "50% 25%" },
+    { "id": "recommend", "ratio": "0.82", "count": 6, "minWidth": 820, "subject": "product", "focal": "50% 20%" },
+    { "id": "fabric", "ratio": "1500:1480", "minWidth": 1500, "subject": "texture" },
+    { "id": "colorStrips", "ratio": "1500:300", "count": 4, "minWidth": 1500, "subject": "color-swatch" },
+    { "id": "collageBig", "ratio": "0.8", "minWidth": 700, "subject": "detail" },
+    { "id": "collageSide", "ratio": "1.55", "count": 2, "minWidth": 660, "subject": "detail" },
+    { "id": "guide", "ratio": "0.75", "minWidth": 600, "subject": "outfit" },
+    { "id": "model", "ratio": "1500:1900", "count": 2, "minWidth": 1500, "subject": "model" }
+  ],
+  "deliverables": ["page-1500.png", "page-750.png", "page.html", "theme.css", "content.json"]
+}

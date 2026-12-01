@@ -1,0 +1,77 @@
+/* =====================================================================
+   新主题起点：reset + 设计 token + 基础组件
+   复制到 templates/<新主题>/theme.css 后按 spec.json 改数值。
+   ===================================================================== */
+
+:root {
+  --w: 1500px;
+  --px: 68px;
+  --ink: #161616;
+  --body: #4b4b4b;
+  --muted: #6f6f6f;
+  --line: #e7e7e7;
+  --row: #f7f7f7;
+  --paper: #ffffff;
+  --accent: #b0392e;
+  --sans: "Helvetica Neue", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+
+body {
+  width: var(--w);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 26px;
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; }
+.page { width: var(--w); overflow: hidden; }
+
+.section { padding: 150px var(--px); }
+.section--tight { padding-top: 68px; }
+
+.bleed {
+  margin-left: calc(-1 * var(--px));
+  margin-right: calc(-1 * var(--px));
+}
+
+/* 占位块：交付前必须换成真实图片 */
+.ph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0 2px, transparent 2px 16px),
+    linear-gradient(180deg, #f0efeb, #e5e3dd);
+  color: #8f8b82;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+.ph::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 26px;
+  bottom: 16px;
+  opacity: 0.55;
+}
+
+/* 三段式板块头 */
+.sec-en { font-size: 46px; font-weight: 300; line-height: 1.15; letter-spacing: 0.18em; color: #111; }
+.sec-cn { margin-top: 10px; font-size: 50px; font-weight: 600; line-height: 1.35; letter-spacing: 0.03em; }
+.sec-rule { width: 56px; height: 3px; margin-top: 28px; background: #111; }
+.sec-head + .sec-body { margin-top: 112px; }
+
+.sec-head--line {
+  margin-left: calc(-1 * var(--px));
+  margin-right: calc(-1 * var(--px));
+  padding: 0 var(--px) 56px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-head--line + .sec-body { margin-top: 0; }
