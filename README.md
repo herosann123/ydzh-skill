@@ -1,12 +1,13 @@
 # ydzh-skill
 
-一点智绘的 Agent Skills 集合：生图、生视频、视频复刻相关的工作流。
+一点智绘的 Agent Skills 集合：生图、生视频、视频复刻、电商详情页相关的工作流。
 
 ## Skills
 
 | Skill | 作用 |
 |---|---|
 | [video-reshoot](skills/video-reshoot/SKILL.md) | 用参考图生视频模型（阿里云百炼 `happyhorse-1.0-r2v`）把一条参考视频重做一版：逐镜生成 AI/人物镜头，保留录屏/UI 镜头，按原时间线拼回，保留原声与字幕 |
+| [detail-page-replica](skills/detail-page-replica/SKILL.md) | 复刻电商详情页长图模板：解析参考图版式，用 HTML 重建，填入商品图与文案，渲染成可上传的 1500px 长图（PNG/JPG） |
 
 ## 快速开始
 
@@ -30,11 +31,12 @@ python scripts/assemble.py --shots examples/shots.example.json --gen-dir out/gen
 - Python ≥ 3.10
 - ffmpeg（`ffmpeg` / `ffprobe` 在 PATH 里）
 - 各 skill 自己的模型 API Key（见各自 SKILL.md）
+- detail-page-replica 额外需要 Node.js ≥ 18、Chrome/Edge、Pillow
 
 ## 说明
 
 - 仓库不包含任何 API Key；`.env` 已被 `.gitignore` 忽略。
-- 仓库不包含测试用的视频素材，示例只给配置和流程。
+- 仓库不包含测试用的视频素材和第三方品牌参考图，示例只给配置和流程。
 - 只重做你有权使用的素材；不要复刻真实人物肖像、他人品牌或未授权音乐。发布时遵守平台的 AI 内容标识要求。
 
 ## License

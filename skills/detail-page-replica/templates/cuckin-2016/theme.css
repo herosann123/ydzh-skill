@@ -1,0 +1,517 @@
+/* =====================================================================
+   CUCKIN-2016 主题 · 1500px 电商详情页长图
+   设计语言：白底 / 大留白 / 细线 / 三段式板块头 / 全幅出血图
+   用法：只改 HTML 内容，不动本文件的 token；需要微调时改 :root 变量。
+   ===================================================================== */
+
+:root {
+  --w: 1500px;
+  --px: 68px;            /* 左右留白 */
+  --ink: #161616;
+  --body: #4b4b4b;
+  --muted: #6f6f6f;
+  --faint: #a5a5a5;
+  --line: #e7e7e7;
+  --row: #f7f7f7;
+  --paper: #ffffff;
+  --red: #b0392e;
+  --sans: "Helvetica Neue", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  width: var(--w);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 26px;
+  line-height: 1.95;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; }
+
+.page { width: var(--w); overflow: hidden; }
+
+/* ---------- 占位图（真实使用时替换为 <img>） ---------- */
+.ph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0 2px, transparent 2px 16px),
+    linear-gradient(180deg, #f0efeb, #e5e3dd);
+  color: #8f8b82;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.ph::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 26px;
+  bottom: 16px;
+  opacity: 0.55;
+}
+
+/* ---------- 板块头：英文大写 / 中文 / 短横线 ---------- */
+.sec-head { padding: 0; }
+
+.sec-en {
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+  color: #111;
+}
+
+.sec-cn {
+  margin-top: 10px;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+}
+
+.sec-rule {
+  width: 56px;
+  height: 3px;
+  margin-top: 28px;
+  background: #111;
+}
+
+.sec-head + .sec-body { margin-top: 112px; }
+
+/* 带分隔线的板块头（购物须知、模特展示等），分隔线通栏 */
+.sec-head--line {
+  margin-left: calc(-1 * var(--px));
+  margin-right: calc(-1 * var(--px));
+  padding: 0 var(--px) 56px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-head--line + .sec-body { margin-top: 0; }
+
+/* ---------- 板块容器 ---------- */
+.section { padding: 150px var(--px); }
+.section--tight { padding-top: 68px; }
+
+/* 让子元素通栏出血 */
+.bleed {
+  margin-left: calc(-1 * var(--px));
+  margin-right: calc(-1 * var(--px));
+}
+
+/* ---------- 01 封面 ---------- */
+.hero {
+  position: relative;
+  height: 2120px;
+  overflow: hidden;
+  background: #b9b6ac;
+}
+
+.hero-img { position: absolute; inset: 0; }
+.hero-img .ph {
+  background: linear-gradient(158deg, #cdcac1 0%, #b6b3a9 38%, #8d8a81 100%);
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 28%,
+    rgba(0, 0, 0, 0.06) 52%,
+    rgba(0, 0, 0, 0.34) 100%
+  );
+}
+
+.hero-copy {
+  position: absolute;
+  left: var(--px);
+  right: var(--px);
+  top: 688px;
+  color: #fff;
+}
+
+.hero-title {
+  font-size: 245px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.005em;
+}
+
+.hero-body {
+  max-width: 1200px;
+  margin-top: 72px;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 2.45;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.14);
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1000px;
+  height: 112px;
+  margin-top: 78px;
+  background: rgba(243, 241, 236, 0.94);
+  color: #151515;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+/* ---------- 02 热卖推荐网格 ---------- */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 44px;
+  row-gap: 96px;
+}
+
+.card .thumb { aspect-ratio: 0.82; overflow: hidden; }
+
+.card .name {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #222;
+}
+
+.card .brand {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: #444;
+}
+
+/* ---------- 03 商品描述 ---------- */
+.para {
+  font-size: 26px;
+  line-height: 1.95;
+  color: var(--body);
+}
+
+.para + .para { margin-top: 26px; }
+
+.attrs { margin-top: 58px; }
+.attrs p { font-size: 26px; line-height: 2.65; color: #2b2b2b; }
+.attrs .k { margin-right: 0.45em; font-weight: 700; color: #141414; }
+
+/* 养护建议 */
+.care { margin-top: 96px; }
+
+.care-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.care-note {
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--red);
+  letter-spacing: 0.02em;
+}
+
+.care-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 46px;
+}
+
+.care-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 28px;
+}
+
+.care-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: 0;
+  width: 1px;
+  height: 150px;
+  background: var(--line);
+}
+
+.care-item svg { width: 104px; height: 104px; fill: none; stroke: #4a4a4a; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.care-item span {
+  margin-top: 18px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.care-text {
+  margin-top: 54px;
+  font-size: 22px;
+  line-height: 2.05;
+  color: #6a6a6a;
+}
+
+/* ---------- 04 尺码 / 试穿表 ---------- */
+.table-wrap { margin-top: 44px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 24px;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 27px 14px;
+  text-align: center;
+  font-weight: 400;
+  color: #333;
+}
+
+th {
+  font-weight: 600;
+  color: #141414;
+  border-bottom: 1px solid #bfbfbf;
+}
+
+th:first-child, td:first-child {
+  width: 26%;
+  padding-left: 40px;
+  text-align: left;
+}
+
+tbody tr:nth-child(even) { background: var(--row); }
+
+.table-note {
+  margin-top: 40px;
+  font-size: 22px;
+  line-height: 1.9;
+  color: #777;
+}
+
+.subhead {
+  margin-top: 110px;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 05 面料信息（全幅图 + 文案叠加） ---------- */
+.fabric {
+  position: relative;
+  height: 1480px;
+  overflow: hidden;
+}
+
+.fabric .ph {
+  background: linear-gradient(152deg, #b3afa5 0%, #8a877e 34%, #5e5b54 66%, #3c3a36 100%);
+}
+
+.fabric > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.fabric-copy {
+  position: absolute;
+  left: var(--px);
+  right: 160px;
+  bottom: 92px;
+  color: #fff;
+}
+
+.bullet {
+  position: relative;
+  margin-bottom: 34px;
+  padding-left: 44px;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+
+.bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.color-strip {
+  position: relative;
+  height: 300px;
+  margin-top: 13px;
+  overflow: hidden;
+}
+
+.color-strip .label {
+  position: absolute;
+  left: var(--px);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 27px;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.color-strip .label::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.strip-cream .ph { background: linear-gradient(140deg, #dfd6c6, #c4b8a4); }
+.strip-navy  .ph { background: linear-gradient(140deg, #3d4a5c, #1f2836); }
+.strip-brick .ph { background: linear-gradient(140deg, #7b4a3c, #552f26); }
+.strip-grey  .ph { background: linear-gradient(140deg, #8f8f8f, #5f5f5f); }
+
+/* ---------- 06 面料细节 ---------- */
+.lead {
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.lead + .para { margin-top: 28px; }
+
+.collage {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 18px;
+  margin-top: 84px;
+}
+
+.collage .big { aspect-ratio: 4 / 5; overflow: hidden; }
+.collage .side { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+.collage .side > div { overflow: hidden; }
+
+/* ---------- 07 穿搭指南 ---------- */
+.guide { display: flex; align-items: flex-start; }
+
+.guide-img {
+  flex: none;
+  width: 460px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.guide-side { padding: 24px 0 0 56px; }
+
+.guide-kicker {
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  color: #9a9a9a;
+}
+
+.guide-name {
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #1d1d1d;
+}
+
+.guide-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-left: 14px;
+  border: 1px solid #222;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1;
+  vertical-align: 5px;
+}
+
+/* ---------- 08 模特展示 ---------- */
+.model-imgs { display: grid; gap: 14px; }
+.model-imgs .shot { aspect-ratio: 1500 / 1900; overflow: hidden; }
+
+/* ---------- 09 购物须知 ---------- */
+.shop-row {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 50px;
+  align-items: start;
+  padding: 74px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.shop-row:first-of-type { border-top: 1px solid var(--line); }
+
+.shop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.shop-icon svg {
+  width: 110px;
+  height: 110px;
+  fill: none;
+  stroke: #333;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shop-icon span {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #222;
+}
+
+.shop-text {
+  padding-top: 26px;
+  font-size: 22px;
+  line-height: 2.15;
+  color: #555;
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  padding: 90px var(--px) 120px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  color: #b5b5b5;
+}
