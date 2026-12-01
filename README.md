@@ -6,7 +6,7 @@
 
 | Skill | 作用 |
 |---|---|
-| [video-reshoot](skills/video-reshoot/SKILL.md) | 用参考图生视频模型（阿里云百炼 `happyhorse-1.0-r2v`）把一条参考视频重做一版：逐镜生成 AI/人物镜头，保留录屏/UI 镜头，按原时间线拼回，保留原声与字幕 |
+| [video-reshoot](skills/video-reshoot/SKILL.md) | 用参考图生视频模型把一条参考视频重做一版：逐镜生成 AI/人物镜头，保留录屏/UI 镜头，按原时间线拼回，保留原声与字幕。默认适配百炼 `happyhorse-1.0-r2v`，也可通过适配器接入自有生成链路 |
 | [detail-page-replica](skills/detail-page-replica/SKILL.md) | 复刻电商详情页长图模板：解析参考图版式，用 HTML 重建，填入商品图与文案，渲染成可上传的 1500px 长图（PNG/JPG） |
 
 ## 快速开始

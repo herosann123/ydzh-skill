@@ -1,6 +1,7 @@
-# 阿里云百炼 happyhorse-1.0-r2v 接口说明
+# 默认适配器：阿里云百炼 happyhorse-1.0-r2v
 
 实测于 2026-11，模型名 `happyhorse-1.0-r2v`，参考图生视频（reference-to-video）。
+这是 `scripts/adapters/bailian.py` 的实现细节；换成自有链路时不需要读这一页。
 
 ## 认证与端点
 

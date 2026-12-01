@@ -1,6 +1,6 @@
 ---
 name: video-reshoot
-description: 用参考图生视频模型（阿里云百炼 happyhorse-1.0-r2v）把一条参考视频重做一版：逐镜提取参考帧，生成新片段，再按原时间线拼回，保留原声、字幕和常驻标题。当用户说「把这条视频重拍一版」「用生图/生视频模型复刻」「换个人物或产品重做这条片」时使用。
+description: 用参考图生视频模型把一条参考视频重做一版：逐镜提取参考帧，生成新片段，再按原时间线拼回，保留原声、字幕和常驻标题。默认适配阿里云百炼 happyhorse-1.0-r2v，也可通过适配器接入自有生成链路。当用户说「把这条视频重拍一版」「用生图/生视频模型复刻」「换个人物或产品重做这条片」时使用。
 ---
 
 # 视频重做（Video Reshoot）
@@ -21,7 +21,9 @@ description: 用参考图生视频模型（阿里云百炼 happyhorse-1.0-r2v）
 ## 前置
 
 - Python ≥ 3.10、ffmpeg
-- 阿里云百炼 API Key：环境变量 `DASHSCOPE_API_KEY`，或脚本同目录的 `.env`
+- 一个生成适配器：
+  - 默认 `bailian`：阿里云百炼 `happyhorse-1.0-r2v`，需要 `DASHSCOPE_API_KEY`（环境变量或 `.env`）；
+  - 自有链路：按 `scripts/adapters/README.md` 的契约写一个适配器，用 `--adapter` 指定。
 - 可选：rea-video 用于自动拆镜、出参考帧（本 skill 不包含它，见 https://github.com/JuneYaooo/rea-video）
 
 ## 输入：shots.json
@@ -56,14 +58,31 @@ description: 用参考图生视频模型（阿里云百炼 happyhorse-1.0-r2v）
 
 ```bash
 python scripts/generate_shots.py --shots shots.json --out-dir out/gen
+# 接入自有链路：
+python scripts/generate_shots.py --shots shots.json --out-dir out/gen --adapter my_product
 ```
 
 - 逐镜顺序调用，默认 720P、9:16、4 秒；已有文件会跳过。
 - 只跑某几镜：`--only shot_002 shot_005`
 - 只预览命令不调用：`--dry-run`
-- 单镜调试：`python scripts/r2v.py --image ref.jpg --prompt "..." --out clip.mp4`
+- 单镜调试（默认适配器）：`python scripts/r2v.py --image ref.jpg --prompt "..." --out clip.mp4`
 
-模型参数（`references/bailian-r2v.md`）：时长 3–15 秒，分辨率 720P/1080P，比例支持 `9:16`、`16:9` 等。
+默认适配器的参数（`references/bailian-r2v.md`）：时长 3–15 秒，分辨率 720P/1080P，比例支持 `9:16`、`16:9` 等。自有链路按自己的接口能力来。
+
+### 接入自己的生成链路
+
+生成调用集中在 `scripts/adapters/`，外层脚本只认一个契约：
+
+```text
+<adapter> --job job.json --out clip.mp4
+```
+
+- `job.json` 里有参考图绝对路径、提示词、时长、比例、分辨率、原片起止时间；
+- 适配器把视频写到 `--out`，退出码 0 表示成功；
+- 复制 `adapters/template.py` 为 `my_product.py`，实现 `generate(job, out)` 即可；
+- 拆镜、批量、跳过已完成、拼片、字幕、音轨都不需要改。
+
+适配器契约详见 `scripts/adapters/README.md`。
 
 ### 3. 拼片
 
